@@ -28,8 +28,8 @@ sentences.
 pip install -r requirements.txt
 ```
 
-On Colab or Kaggle you can skip this: the first cell already runs
-`!pip install -q transformers datasets`.
+On Colab or Kaggle you can skip this: `transformers` and `datasets` are already
+installed there, and the notebook imports them without installing anything.
 
 ## Dataset
 
@@ -76,8 +76,7 @@ reviews are never trained on, so the final accuracy is still an honest number.
 3. The cells run in this order: install and import -> load IMDB -> tokenizer ->
    tokenize the dataset -> load the pretrained model -> DataLoaders -> 3 epochs of
    fine-tuning -> learning curve -> accuracy on the test set -> precision, recall,
-   F1 and confusion matrix -> predictions CSV -> try your own sentences -> save
-   the model -> optional upload to Hugging Face.
+   F1 and confusion matrix -> predictions CSV -> try your own sentences.
 
 The first cell prints the device. It should say `Device: cuda`. If it says `cpu`,
 the GPU is not enabled and training will be very slow.
@@ -136,24 +135,13 @@ prints it at the end of training, as `Training finished in ... minutes`.
 The numbers above are printed by the notebook itself, so if you re-run it you get
 your own numbers in the same places.
 
-## Saving the model
+## The published model
 
-Section 11 saves the fine-tuned model and its tokenizer to a folder called
-`imdb-roberta-sentiment` next to the notebook:
-
-```python
-SAVE_DIR = "imdb-roberta-sentiment"
-model.save_pretrained(SAVE_DIR)
-tokenizer.save_pretrained(SAVE_DIR)
-```
-
-That folder is what a demo app needs: `AutoModelForSequenceClassification` and
-`AutoTokenizer` can load it back with `from_pretrained(SAVE_DIR)`.
-
-Section 12 is optional: it uploads the model to the Hugging Face Hub so an online
-demo can load it. It reads the token from the notebook's secret store under the
-name `HF_TOKEN`, so no token is written in the notebook. Skip it if you do not
-need the online demo.
+The fine-tuned model and tokenizer are published on the Hugging Face Hub at
+<https://huggingface.co/Sassa3/imdb-roberta-sentiment>, and the demo page loads
+them from there. Saving the model to a folder and uploading it to the Hub are
+not part of the notebook, which ends after section 10 ("Try it on new
+sentences").
 
 ## Limits
 
