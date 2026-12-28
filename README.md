@@ -14,6 +14,8 @@ sentences.
 | --- | --- |
 | `NLP_sentiment_roberta-base-512.ipynb` | The notebook (training + evaluation) |
 | `requirements.txt` | The packages the notebook imports |
+| `figures/` | The four figures from the report, as PNG |
+| `AIE241_NLP_Report.pdf` | The written report for the course |
 
 ## What you need
 
@@ -134,6 +136,31 @@ prints it at the end of training, as `Training finished in ... minutes`.
 
 The numbers above are printed by the notebook itself, so if you re-run it you get
 your own numbers in the same places.
+
+## Figures
+
+The four figures from the report are in `figures/`, and the report itself is
+`AIE241_NLP_Report.pdf`.
+
+![The pipeline, from the typed review to the printed label](figures/figure1-pipeline.png)
+
+From the typed review to the printed label: text, tokens, token IDs,
+roberta-base, two logits, softmax.
+
+![Training and test loss, and test accuracy, epoch by epoch](figures/figure2-training-curves.png)
+
+Training loss keeps falling while the test loss turns up after epoch 2; the
+test accuracy still goes up, to 95.52%.
+
+![Confusion matrix on the 25,000 test reviews](figures/figure3-confusion-matrix.png)
+
+The same counts as a matrix: 11,892 and 11,987 right, 608 and 513 wrong, out of
+25,000.
+
+![Baseline comparison on the same test reviews](figures/figure4-baseline-comparison.png)
+
+Same test reviews, same metric: majority class 50.00%, TF-IDF + logistic
+regression 89.80%, roberta-base 95.52% (macro F1 0.9552).
 
 ## The published model
 
